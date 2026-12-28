@@ -108,7 +108,7 @@ header text{font:700 21px Archivo,Arial,sans-serif;fill:#fff}
 .oth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:clamp(36px,4vw,56px)}
 .oth article{border-top:2px solid var(--ink);padding:18px 0 30px}.oth p{margin-top:8px}.oth b{color:var(--accent)}
 .demo{background:var(--sea);color:#fff}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
-.demo p+p{margin-top:14px}.demo .tech{color:#c4e6e4}.demo .act a{border-color:#fff;background:#fff;color:#0b4b54}
+.demo p+p{margin-top:14px}.demo .tech{color:#c4e6e4}.demo .act a{border-color:#fff;background:#fff;color:#0b4b54}.demo .act .alt{background:none;color:#fff}.demo .act+p{margin-top:14px}
 .req{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 18px}
 .req li{padding:14px 4px;text-align:center;background:#0b4b54;border:1px solid #5d9aa1;font-weight:600}.req li:first-child{background:#fff;color:#0b4b54}
 pre{background:#062a31;color:#e8f3f3;padding:16px;margin:16px 0 0;overflow-x:auto;font:14px/1.6 ui-monospace,Consolas,monospace}
@@ -178,7 +178,8 @@ footer .act a{border-color:#fff;color:#fff}footer .act a:first-child{background:
 <p>Projet personnel de démonstration, avec des données fictives : une API REST qui gère le prêt d’équipements informatiques aux employés. Réalisé avec l’aide de Claude.</p>
 <p>Règles métier isolées dans le domaine, rôles et jetons JWT, erreurs au format ProblemDetails, tests unitaires et d’intégration exécutés à chaque modification.</p>
 <p class="tech">C#, .NET 10, ASP.NET Core, EF Core, SQL Server, Swagger, xUnit, GitHub Actions</p>
-<div class="act"><a href="https://github.com/hermannfopa/pret-materiel-api">Voir le code sur GitHub</a></div></div>
+<div class="act"><a href="https://pret-materiel-demo-bdhchpa5cefxame8.canadaeast-01.azurewebsites.net/">Essayer la démo</a><a class="alt" href="https://github.com/hermannfopa/pret-materiel-api">Voir le code sur GitHub</a></div>
+<p class="tech">Hébergée sur Azure App Service. Le premier chargement peut prendre quelques secondes.</p></div>
 <div><h3>Dix demandes simultanées pour le même portable</h3>
 <ul class="req" id="r" aria-label="Une demande acceptée, neuf refusées"></ul>
 <p>Une seule est acceptée (201), les neuf autres sont refusées (409), lors d’un essai avec SQL Server 2022. La règle tient dans un index unique filtré :</p>

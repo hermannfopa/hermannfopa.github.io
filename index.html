@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hermann MOUAFO FOPA, développeur .NET</title>
+<meta name="claude:search" content="Portfolio professionnel d'une page pour un analyste-programmeur et développeur .NET. On y consulte ses réalisations, un projet de démonstration, son parcours, ses compétences et ses certifications. La page s'ouvre sur l'illustration d'un port où des conteneurs portent les noms des technologies.">
+<meta name="description" content="Portfolio de Hermann MOUAFO FOPA, analyste-programmeur et développeur .NET : C#, ASP.NET Core, SQL Server, Angular et Azure DevOps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1f24);--ink:light-dark(#10282d,#e8f3f3);--soft:light-dark(#46606a,#a9c3c6);--line:light-dark(#cfdcdd,#2a474d);
+--sky:light-dark(#c4e6e4,#12353d);--sky2:light-dark(#f7e3d3,#2b4a50);--sea:light-dark(#0f5c66,#07333b);--sea2:light-dark(#0b4b54,#052830);
+--far:light-dark(#9ccbcb,#1c4750);--steel:light-dark(#17393f,#7fa3a6);--accent:light-dark(#c9371b,#ff8468);--box:light-dark(#dff1ef,#12353d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1,h2{font-weight:750;font-stretch:112%;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,5.6vw,52px)}h2{font-size:clamp(30px,4vw,42px);margin-bottom:clamp(24px,3vw,40px)}h3{font-size:21px;line-height:1.25}
+.band{padding:clamp(48px,6vw,88px) max(16px,calc((100vw - 1160px)/2))}
+header{background:linear-gradient(var(--sky),var(--sky2))}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding:8px max(16px,calc((100vw - 1160px)/2))}
+nav a{padding:10px 0;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.hi{padding:clamp(24px,4vw,48px) max(16px,calc((100vw - 1160px)/2)) 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.hi div p{font-size:20px;font-weight:600;margin-top:10px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.act a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-weight:650;text-decoration:none;border:2px solid var(--ink)}
+.act a:first-child{background:var(--ink);color:var(--bg)}
+header svg{display:block;width:100%;height:clamp(270px,38vw,460px);margin-top:-8px}
+svg text{font:700 21px Archivo,Arial,sans-serif;fill:#fff}
+.proj{display:grid;gap:0}
+.proj article{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.fig{font-size:46px;font-weight:750;font-stretch:112%;line-height:1;color:var(--accent)}
+.fig small{display:block;font-size:15px;font-weight:500;font-stretch:100%;line-height:1.35;color:var(--soft);margin-top:8px}
+.proj p{max-width:66ch;margin-top:8px}.tech{color:var(--soft);font-size:15px}
+.demo{background:var(--sea);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.demo p+p{margin-top:14px}.demo .tech{color:#c4e6e4}.demo .act a{border-color:#fff;background:#fff;color:#0b4b54}
+.req{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 18px;padding:0;list-style:none}
+.req li{padding:16px 4px;text-align:center;background:#0b4b54;border:1px solid #5d9aa1;font-size:17px;font-weight:600}
+.req li:first-child{background:#fff;color:#0b4b54}
+.job{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.job>p{color:var(--soft)}.job ul{padding-left:20px;margin-top:10px;max-width:68ch}.job li+li{margin-top:6px}
+.sk{background:var(--box)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px}dt{font-weight:700}
+.list{list-style:none;padding:0}.list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.list span{color:var(--soft);flex:none}
+.two h2{font-size:clamp(26px,3vw,32px);margin-bottom:20px}
+footer{background:var(--sea2);color:#fff}footer p{max-width:60ch}footer h2{margin-bottom:16px}
+footer .act a{border-color:#fff;color:#fff}footer .act a:first-child{background:#fff;color:#0b4b54}
+@media(max-width:700px){.hi,.two,dl,.proj article,.job{grid-template-columns:minmax(0,1fr)}.fig small{display:inline;margin-left:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Sections"><a href="#realisations">Réalisations</a><a href="#demo">Démonstration</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
+<div class="hi">
+<div><h1>Hermann MOUAFO FOPA</h1><p>Analyste-programmeur et développeur .NET</p></div>
+<div>Plus de 11 ans de développement logiciel, de l’analyse des besoins à la mise en production, dans les secteurs portuaire, bancaire, gouvernemental et de la paie.
+<div class="act"><a href="#contact">Me joindre</a><a href="#realisations">Voir les réalisations</a></div></div>
+</div>
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Porte-conteneurs à quai; les conteneurs portent les noms C#, ASP.NET Core, SQL Server, Angular, Azure DevOps, EF Core et xUnit">
+<circle cx="905" cy="150" r="46" fill="#fff" opacity=".75"/>
+<path d="M0 330Q160 262 330 306T690 292T1010 300T1200 272V400H0Z" fill="var(--far)"/>
+<g fill="var(--steel)"><path d="M150 372V96h16v276zM262 372V96h16v276zM60 112h560v16H60zM206 40h16v72h-16z"/><path d="M214 44L70 116M214 44L600 116M158 250L270 128M158 128L270 250M158 250h112" stroke="var(--steel)" stroke-width="6" fill="none"/><path d="M520 128h52v18h-52z"/><path d="M532 146v36M560 146v36" stroke="var(--steel)" stroke-width="3"/></g>
+<g id="c"></g>
+<path d="M360 338H930l58-46h44l-46 118H410Q376 392 360 338Z" fill="#c9371b"/><path d="M371 366H1003l-17 44H410Q386 398 371 366Z" fill="#8f2310"/>
+<path d="M880 338V214h74v104l-24 20z" fill="#fff"/><path d="M936 214h18v104l-18 15z" fill="#c7d6d8"/><path d="M890 230h40v14h-40zM890 258h40v14h-40z" fill="#17393f"/><path d="M898 180h30v34h-30z" fill="#c9371b"/>
+<path d="M0 372H330V460H0Z" fill="var(--steel)" opacity=".9"/>
+<path d="M330 398Q400 386 470 398T610 398T750 398T890 398T1030 398T1200 396V460H330Z" fill="var(--sea)"/>
+<path d="M420 428h120M640 440h170M900 424h90M1070 442h80" stroke="#5d9aa1" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</header>
+<main>
+<section class="band" id="realisations"><h2>Réalisations</h2><div class="proj" id="p"></div></section>
+<section class="band demo" id="demo"><div class="two">
+<div><h2>Une API de prêt de matériel</h2>
+<p>Projet personnel de démonstration, avec des données fictives : une API REST qui gère le prêt d’équipements informatiques aux employés. Réalisé avec l’aide de Claude.</p>
+<p>Rôles et jetons JWT, règles métier isolées dans le domaine, erreurs au format ProblemDetails, tests unitaires et tests d’intégration.</p>
+<p class="tech">C#, .NET 10, ASP.NET Core, EF Core, SQL Server, Swagger, xUnit, GitHub Actions</p>
+<div class="act"><a href="https://github.com/hermannfopa/pret-materiel-api">Voir le code sur GitHub</a></div></div>
+<div><h3>Dix demandes simultanées pour le même portable</h3>
+<ul class="req" id="r" aria-label="Une demande acceptée, neuf refusées"></ul>
+<p>Une seule est acceptée (201) et les neuf autres sont refusées (409). Un index unique filtré dans SQL Server empêche de prêter deux fois le même équipement. Résultat obtenu en essayant l’API avec SQL Server 2022.</p></div>
+</div></section>
+<section class="band" id="parcours"><h2>Parcours</h2>
+<div class="job"><p>Avril 2024 à novembre 2026<br>Kribi, Cameroun</p><div><h3>Analyste-programmeur, Port Autonome de Kribi</h3><ul><li>Conception, développement et maintenance d’applications Web .NET, et définition de leur architecture avec l’équipe.</li><li>API REST pour les échanges entre systèmes d’information portuaires.</li><li>Pipelines CI/CD avec Azure DevOps et déploiement sur Azure App Services.</li><li>Encadrement des développeurs en mode Scrum : sprints, coordination et revues de code.</li></ul></div></div>
+<div class="job"><p>Mars 2014 à avril 2024<br>Yaoundé, Cameroun</p><div><h3>Développeur et responsable du pôle Intégration, ICCSOFT SA</h3><ul><li>Développement d’applications .NET pour des clients des secteurs bancaire, public et des services.</li><li>Rôles de développeur backend, de chef d’équipe et de chef de projet selon les mandats.</li></ul></div></div>
+</section>
+<section class="band sk" id="competences"><h2>Compétences</h2><dl id="s"></dl></section>
+<section class="band"><div class="two">
+<div><h2>Certifications</h2><ul class="list"><li>Azure Developer Associate (AZ-204)<span>2023</span></li><li>Azure Fundamentals (AZ-900)<span>2021</span></li><li>ITIL 4 Foundation (PeopleCert)<span>2026</span></li><li>Scrum Master Certification<span>2019</span></li></ul></div>
+<div><h2>Formation, équivalences du MIFI</h2><ul class="list"><li>Maîtrise, Sciences de l’informatique<span>2019</span></li><li>Baccalauréat, Sciences de l’informatique<span>2014</span></li><li>DEC, Techniques de l’informatique<span>2013</span></li></ul></div>
+</div></section>
+</main>
+<footer class="band" id="contact"><h2>Contact</h2>
+<p>Je cherche un poste d’analyste-programmeur ou de développeur .NET au Québec. Français langue maternelle, anglais fonctionnel.</p>
+<div class="act"><a href="mailto:hermann.fopa88@gmail.com">hermann.fopa88@gmail.com</a><a href="tel:+14185208996">+1 418 520-8996</a><a href="https://www.linkedin.com/in/hermannfopa">LinkedIn</a><a href="https://github.com/hermannfopa">GitHub</a></div>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const boxes=[["C#",400,286,150,"#0f5c66"],["ASP.NET Core",556,286,170,"#17393f"],["SQL Server",732,286,142,"#0f5c66"],["Angular",400,234,150,"#a82a12"],["Azure DevOps",556,234,170,"#2b7a83"],["EF Core",732,234,142,"#17393f"],["xUnit",470,182,150,"#0f5c66"]];
+$("c").innerHTML=boxes.map(([t,x,y,w,f])=>`<rect x="${x}" y="${y}" width="${w}" height="50" fill="${f}"/><path d="M${x} ${y+43}h${w}v7h-${w}z" fill="#000" opacity=".22"/><path d="M${x} ${y}h${w}v4h-${w}z" fill="#fff" opacity=".35"/><text x="${x+w/2}" y="${y+32}" text-anchor="middle">${t}</text>`).join("");
+const projects=[
+["−80 %","délais de traitement","Gestion d’une mutuelle, Web et mobile","Développement complet : adhésions, cotisations, crédits, remboursements et tableau de bord. Procédures stockées, requêtes optimisées et gestion fine des rôles.","C#, ASP.NET Core 8, EF Core 8, Angular 16, SQL Server, .NET MAUI, xUnit, Azure DevOps"],
+["+25 %","efficacité des opérateurs","Système d’information portuaire","Modules de rapports d’activités, de suivi des expéditions et de gestion des stocks. Correction de 95 % des anomalies signalées et authentification renforcée.","C#, ASP.NET Core, Entity Framework, SQL Server, Angular, OAuth 2.0, xUnit, Azure DevOps"],
+["180+","clients utilisateurs","Solution bancaire","Nouvelles fonctionnalités, optimisation de la base Oracle, soutien aux clients et maintenance.","C#, Windows Forms, Oracle, Crystal Reports, Jira"],
+["API REST","commandes et paiements","Digital Pressing, plateforme Web et mobile","Analyse, spécifications techniques et développement backend, à titre de chef d’équipe : commandes, paiement en ligne et notifications.","C#, ASP.NET Core MVC, EF Core, SQL Server, Angular, xUnit, Moq, Azure DevOps"],
+["RH et paie","chef de projet","Gestion des ressources humaines et de la paie","Backend selon Clean Architecture et SOLID : employés, paie, congés et déclarations fiscales. Déploiement sur IIS et formation des utilisateurs.","C#, .NET Core, EF Core, LINQ, SQL Server, Angular, xUnit, IIS, Azure DevOps"]];
+$("p").innerHTML=projects.map(([n,l,t,d,k])=>`<article><div class="fig"${/^[AR]/.test(n)?' style="font-size:30px"':''}>${n}<small>${l}</small></div><div><h3>${t}</h3><p>${d}</p><p class="tech">${k}</p></div></article>`).join("");
+$("r").innerHTML=Array.from({length:10},(_,i)=>`<li>${i?409:201}</li>`).join("");
+const skills=[[".NET","C#, ASP.NET Core (Web API, MVC), Entity Framework Core, LINQ, ADO.NET, Blazor, WPF, Windows Forms, .NET MAUI"],["Interface Web","Angular, TypeScript, JavaScript, HTML5, CSS, Bootstrap"],["Bases de données","SQL Server (T-SQL, procédures stockées, optimisation), Oracle, PostgreSQL, MySQL, Cosmos DB"],["Azure et DevOps","Azure App Services, Azure DevOps (Pipelines, Repos, Boards), CI/CD, Git, IIS, Docker (notions)"],["Tests et sécurité","xUnit, NUnit, Moq, Postman, Swagger, JWT, OAuth 2.0, IdentityServer"],["Architecture et méthodes","SOLID, Clean Architecture, DDD, CQRS, TDD, injection de dépendances, Scrum"]];
+$("s").innerHTML=skills.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+}
+</script>
+</body>
+</html>

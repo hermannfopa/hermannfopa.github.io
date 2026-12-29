@@ -87,6 +87,14 @@ header{background:linear-gradient(var(--sky),var(--sky2))}
 .role{font-size:20px;font-weight:600;margin-top:10px}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .act a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-weight:650;text-decoration:none;border:2px solid var(--ink)}
+.act a{justify-content:center;text-align:center;flex:1 1 auto}
+/* Les boutons suivent la largeur de leur bloc : une seule ligne, sinon des rangées pleines et égales. */
+.cadre{container-type:inline-size}
+@container(min-width:0){.act{display:grid;grid-template-columns:minmax(0,1fr)}}
+@container(min-width:420px){.hi .act{grid-template-columns:repeat(2,minmax(0,1fr))}.hi .act a:first-child{grid-column:1/-1}}
+@container(min-width:490px){.act{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(min-width:526px){.hi .act,.demo .act{display:flex}.hi .act a,.demo .act a{flex:none}}
+@container(min-width:900px){footer .act{display:flex}footer .act a{flex:none}}
 .act a:first-child{background:var(--ink);color:var(--bg)}
 header svg{display:block;width:100%;height:clamp(270px,36vw,440px);margin-top:14px}
 header text{font:700 21px Archivo,Arial,sans-serif;fill:#fff}
@@ -122,7 +130,7 @@ footer .act a{border-color:#fff;color:#fff}footer .act a:first-child{background:
 @media(max-width:480px){dl,.sec{grid-template-columns:minmax(0,1fr)}.key b{font-size:26px}}
 @media(max-width:940px){nav{min-height:58px}#menu{display:block}#liens{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--ink);padding:4px 16px 12px;max-height:calc(100vh - 58px);overflow-y:auto}#liens.ouvert{display:block}#liens a{display:block;padding:12px 0;border-top:1px solid var(--line)}#liens a:first-child{border:0}}
 @media(max-width:760px){.band{padding-block:40px}header svg{height:auto;margin:16px 0 -1px}.hi{gap:12px}.txt.two{gap:14px}.sec li{padding:16px 18px}.big>div,.big figure{padding:22px 18px}.key ul{padding-block:22px}.top{width:46px;height:46px;right:12px;bottom:14px}footer.band{padding-bottom:84px}}
-@media(max-width:480px){.act a{flex:1 1 100%;justify-content:center}form button{width:100%}h1{font-size:clamp(30px,9.4vw,40px)}}
+@media(max-width:480px){form button{width:100%}h1{font-size:clamp(30px,9.4vw,40px)}}
 .nw{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 form label{display:block;font-weight:650;margin:14px 0 4px}form label:first-child{margin-top:0}
@@ -137,7 +145,7 @@ form :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hp{posit
 <div class="hi w">
 <div><h1>Hermann MOUAFO FOPA</h1><p class="role">Analyste-programmeur et <span class="nw">développeur .NET</span></p></div>
 <div>Plus de 11 ans de développement logiciel, de l’analyse des besoins à la mise en production, dans les secteurs portuaire, bancaire, gouvernemental et des PME/PMI.
-<div class="act"><a href="mailto:hermann.fopa09@gmail.com">M’écrire</a><a href="#cv">Demander mon CV</a><a href="#realisations">Voir les réalisations</a></div></div>
+<div class="cadre"><div class="act"><a href="mailto:hermann.fopa09@gmail.com">M’écrire</a><a href="#cv">Demander mon CV</a><a href="#realisations">Voir les réalisations</a></div></div></div>
 </div>
 <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Porte-conteneurs à quai; les conteneurs portent les noms C#, ASP.NET Core, SQL Server, Angular, Azure DevOps, EF Core et xUnit">
 <circle cx="905" cy="150" r="46" fill="#fff" opacity=".75"/>
@@ -185,7 +193,7 @@ form :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hp{posit
 <p>Projet personnel de démonstration, avec des données fictives : une API REST qui gère le prêt d’équipements informatiques aux employés. Réalisé avec l’aide de Claude.</p>
 <p>Règles métier isolées dans le domaine, rôles et jetons JWT, erreurs au format ProblemDetails, tests unitaires et d’intégration exécutés à chaque modification.</p>
 <p class="tech">C#, .NET 10, ASP.NET Core, EF Core, SQL Server, Swagger, xUnit, GitHub Actions</p>
-<div class="act"><a href="https://pret-materiel-demo-bdhchpa5cefxame8.canadaeast-01.azurewebsites.net/">Essayer la démo</a><a class="alt" href="https://github.com/hermannfopa/pret-materiel-api">Voir le code sur GitHub</a></div>
+<div class="cadre"><div class="act"><a href="https://pret-materiel-demo-bdhchpa5cefxame8.canadaeast-01.azurewebsites.net/">Essayer la démo</a><a class="alt" href="https://github.com/hermannfopa/pret-materiel-api">Voir le code sur GitHub</a></div></div>
 <p class="tech">Hébergée sur Azure App Service. Le premier chargement peut prendre quelques secondes.</p></div>
 <div><h3>Dix demandes simultanées pour le même portable</h3>
 <ul class="req" id="r" aria-label="Une demande acceptée, neuf refusées"></ul>
@@ -223,7 +231,7 @@ form :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hp{posit
 </main>
 <footer class="band w" id="contact"><h2>Contact</h2>
 <p>Je cherche un poste d’analyste-programmeur ou de développeur .NET au Québec. Français langue maternelle, anglais fonctionnel.</p>
-<div class="act"><a href="mailto:hermann.fopa09@gmail.com">hermann.fopa09@gmail.com</a><a href="tel:+14185208996">+1 418 520-8996</a><a href="https://www.linkedin.com/in/hermannfopa">LinkedIn</a><a href="https://github.com/hermannfopa">GitHub</a></div>
+<div class="cadre"><div class="act"><a href="mailto:hermann.fopa09@gmail.com">hermann.fopa09@gmail.com</a><a href="tel:+14185208996">+1 418 520-8996</a><a href="https://www.linkedin.com/in/hermannfopa">LinkedIn</a><a href="https://github.com/hermannfopa">GitHub</a></div></div>
 </footer>
 <a class="top" href="#haut" aria-label="Retour en haut de la page" title="Haut de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8"/></svg></a>
 <script>

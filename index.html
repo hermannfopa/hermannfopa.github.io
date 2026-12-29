@@ -82,7 +82,7 @@ h1{font-size:clamp(34px,5.6vw,52px)}h2{font-size:clamp(30px,4vw,42px);margin-bot
 nav{position:-webkit-sticky;position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:0 24px}
 nav a{padding:15px 0;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}nav a:hover{text-decoration:underline}nav .logo{display:grid;place-items:center;height:44px;margin-block:7px;padding:0 10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:20px;letter-spacing:.02em}nav .logo:hover{text-decoration:none}#liens{display:flex;gap:0 24px}
 #menu{display:none;min-height:44px;padding:0 16px;font:inherit;font-size:16px;font-weight:650;color:var(--ink);background:none;border:2px solid var(--ink)}#menu:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-header{background:linear-gradient(var(--sky),var(--sky2))}
+header{background:linear-gradient(var(--sky),var(--sky2));overflow:hidden}
 .hi{padding-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
 .role{font-size:20px;font-weight:600;margin-top:10px}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
@@ -96,7 +96,7 @@ header{background:linear-gradient(var(--sky),var(--sky2))}
 @container(min-width:526px){.hi .act,.demo .act{display:flex}.hi .act a,.demo .act a{flex:none}}
 @container(min-width:900px){footer .act{display:flex}footer .act a{flex:none}}
 .act a:first-child{background:var(--ink);color:var(--bg)}
-header svg{display:block;width:100%;height:clamp(270px,36vw,440px);margin-top:14px}
+header svg{display:block;width:100%;height:clamp(270px,38.34vw,480px);margin-top:14px;overflow:visible}
 header text{font:700 21px Archivo,Arial,sans-serif;fill:#fff}
 .txt p+p{margin-top:14px}.txt{font-size:18px}
 .sec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,48px);background:var(--box)}.sec li{padding:24px 22px;border-top:6px solid var(--sea)}.sec li:nth-child(even){border-color:#c9371b}.sec h3{margin-bottom:8px}
@@ -129,7 +129,7 @@ footer .act a{border-color:#fff;color:#fff}footer .act a:first-child{background:
 @media(max-width:760px){.hi,.two,.big,.oth,.job{grid-template-columns:minmax(0,1fr)}.big:nth-of-type(even) figure{order:0}.key ul,.sec,dl{grid-template-columns:repeat(2,minmax(0,1fr))}.job ul{columns:1}.demo h2{font-size:30px}}
 @media(max-width:480px){dl,.sec{grid-template-columns:minmax(0,1fr)}.key b{font-size:26px}}
 @media(max-width:940px){nav{min-height:58px}#menu{display:block}#liens{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--ink);padding:4px 16px 12px;max-height:calc(100vh - 58px);overflow-y:auto}#liens.ouvert{display:block}#liens a{display:block;padding:12px 0;border-top:1px solid var(--line)}#liens a:first-child{border:0}}
-@media(max-width:760px){.band{padding-block:40px}header svg{height:auto;margin:16px 0 -1px}.hi{gap:12px}.txt.two{gap:14px}.sec li{padding:16px 18px}.big>div,.big figure{padding:22px 18px}.key ul{padding-block:22px}.top{width:46px;height:46px;right:12px;bottom:14px}footer.band{padding-bottom:84px}}
+@media(max-width:760px){.band{padding-block:40px}header svg{height:auto;margin:16px 0 -1px;overflow:hidden}.hi{gap:12px}.txt.two{gap:14px}.sec li{padding:16px 18px}.big>div,.big figure{padding:22px 18px}.key ul{padding-block:22px}.top{width:46px;height:46px;right:12px;bottom:14px}footer.band{padding-bottom:84px}}
 @media(max-width:480px){form button{width:100%}h1{font-size:clamp(30px,9.4vw,40px)}}
 .nw{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -147,16 +147,16 @@ form :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hp{posit
 <div>Plus de 11 ans de développement logiciel, de l’analyse des besoins à la mise en production, dans les secteurs portuaire, bancaire, gouvernemental et des PME/PMI.
 <div class="cadre"><div class="act"><a href="mailto:hermann.fopa09@gmail.com">M’écrire</a><a href="#cv">Demander mon CV</a><a href="#realisations">Voir les réalisations</a></div></div></div>
 </div>
-<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Porte-conteneurs à quai; les conteneurs portent les noms C#, ASP.NET Core, SQL Server, Angular, Azure DevOps, EF Core et xUnit">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Porte-conteneurs à quai; les conteneurs portent les noms C#, ASP.NET Core, SQL Server, Angular, Azure DevOps, EF Core et xUnit">
 <circle cx="905" cy="150" r="46" fill="#fff" opacity=".75"/>
-<path d="M0 330Q160 262 330 306T690 292T1010 300T1200 272V400H0Z" fill="var(--far)"/>
+<path d="M-2400 300C-2300 310 -2100 300 -1900 300S-1500 275 -1300 295S-920 325 -760 300S-500 268 -330 306S-120 381 0 330Q160 262 330 306T690 292T1010 300T1200 272C1232 222 1330 240 1410 280S1640 325 1780 290S2100 255 2260 295S2700 315 2860 285S3300 260 3700 300V460H-2400Z" fill="var(--far)"/>
 <g fill="var(--steel)"><path d="M150 372V96h16v276zM262 372V96h16v276zM60 112h560v16H60zM206 40h16v72h-16z"/><path d="M214 44L70 116M214 44L600 116M158 250L270 128M158 128L270 250M158 250h112" stroke="var(--steel)" stroke-width="6" fill="none"/><path d="M520 128h52v18h-52z"/><path d="M532 146v36M560 146v36" stroke="var(--steel)" stroke-width="3"/></g>
 <g id="c"></g>
 <path d="M360 338H930l58-46h44l-46 118H410Q376 392 360 338Z" fill="#c9371b"/><path d="M371 366H1003l-17 44H410Q386 398 371 366Z" fill="#8f2310"/>
 <path d="M880 338V214h74v104l-24 20z" fill="#fff"/><path d="M936 214h18v104l-18 15z" fill="#c7d6d8"/><path d="M890 230h40v14h-40zM890 258h40v14h-40z" fill="#17393f"/><path d="M898 180h30v34h-30z" fill="#c9371b"/>
-<path d="M0 372H330V460H0Z" fill="var(--steel)" opacity=".9"/>
-<path d="M330 398Q400 386 470 398T610 398T750 398T890 398T1030 398T1200 396V460H330Z" fill="var(--sea)"/>
-<path d="M420 428h120M640 440h170M900 424h90M1070 442h80" stroke="#5d9aa1" stroke-width="4" stroke-linecap="round"/>
+<path d="M-2400 372H330V460H-2400Z" fill="var(--steel)" opacity=".9"/>
+<path d="M330 398Q400 386 470 398T610 398T750 398T890 398T1030 398T1200 396T1400 396T1600 396T1800 396T2000 396T2200 396T2400 396T2600 396T2800 396T3000 396T3200 396T3400 396T3600 396T3800 396V460H330Z" fill="var(--sea)"/>
+<path d="M420 428h120M640 440h170M900 424h90M1070 442h80M1290 428h130M1560 444h90M1800 426h150M2100 440h110M2400 430h140" stroke="#5d9aa1" stroke-width="4" stroke-linecap="round"/>
 </svg>
 </header>
 <section class="key w" aria-label="En bref"><ul>
@@ -238,7 +238,7 @@ form :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hp{posit
 {
 const $=i=>document.getElementById(i);
 const boxes=[["C#",400,286,150,"#0f5c66"],["ASP.NET Core",556,286,170,"#17393f"],["SQL Server",732,286,142,"#0f5c66"],["Angular",400,234,150,"#a82a12"],["Azure DevOps",556,234,170,"#2b7a83"],["EF Core",732,234,142,"#17393f"],["xUnit",470,182,150,"#0f5c66"]];
-$("c").innerHTML=boxes.map(([t,x,y,w,f])=>`<rect x="${x}" y="${y}" width="${w}" height="50" fill="${f}"/><path d="M${x} ${y+43}h${w}v7h-${w}z" fill="#000" opacity=".22"/><path d="M${x} ${y}h${w}v4h-${w}z" fill="#fff" opacity=".35"/><text x="${x+w/2}" y="${y+32}" text-anchor="middle">${t}</text>`).join("");
+$("c").innerHTML=boxes.map(([t,x,y,w,f])=>`<rect x="${x}" y="${y}" width="${w}" height="50" fill="${f}"/><path d="M${x} ${y+43}h${w}v7h-${w}z" fill="#000" opacity=".22"/><path d="M${x} ${y}h${w}v4h-${w}z" fill="#fff" opacity=".35"/><text x="${x+w/2}" y="${y+31}" text-anchor="middle">${t}</text>`).join("");
 // Script Google qui reçoit les demandes de CV. Le CV n'est envoyé qu'après acceptation.
 const ADRESSE_CV="https://script.google.com/macros/s/AKfycbxwqOrZsyu872fsFYc_3L-3Wvc6AkyDngn61XmPWiOtOiyoe0wgF-kFrJEOS15Gna27/exec";
 const debut=Date.now();

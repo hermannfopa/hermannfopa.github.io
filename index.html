@@ -68,21 +68,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#0b1f24);--ink:light-dark(#10282d,#e8f3f3);--soft:light-dark(#46606a,#a9c3c6);--line:light-dark(#cfdcdd,#2a474d);
---sky:light-dark(#c4e6e4,#12353d);--sky2:light-dark(#f7e3d3,#2b4a50);--sea:light-dark(#0f5c66,#07333b);--sea2:light-dark(#0b4b54,#052830);
---far:light-dark(#9ccbcb,#1c4750);--steel:light-dark(#17393f,#7fa3a6);--accent:light-dark(#c9371b,#ff8468);--box:light-dark(#dff1ef,#12353d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#10282d;--soft:#46606a;--line:#cfdcdd;--sky:#c4e6e4;--sky2:#f7e3d3;--sea:#0f5c66;--sea2:#0b4b54;--far:#9ccbcb;--steel:#17393f;--accent:#c9371b;--box:#dff1ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1f24;--ink:#e8f3f3;--soft:#a9c3c6;--line:#2a474d;--sky:#12353d;--sky2:#2b4a50;--sea:#07333b;--sea2:#052830;--far:#1c4750;--steel:#7fa3a6;--accent:#ff8468;--box:#12353d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1f24;--ink:#e8f3f3;--soft:#a9c3c6;--line:#2a474d;--sky:#12353d;--sky2:#2b4a50;--sea:#07333b;--sea2:#052830;--far:#1c4750;--steel:#7fa3a6;--accent:#ff8468;--box:#12353d}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 h1,h2,h3,p,ul,dl,dd,figure,pre{margin:0}ul{padding:0;list-style:none}
 h1,h2{font-weight:750;font-stretch:112%;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(34px,5.6vw,52px)}h2{font-size:clamp(30px,4vw,42px);margin-bottom:clamp(24px,3vw,40px)}h3{font-size:21px;line-height:1.25}
 .w{padding-inline:max(16px,calc((100vw - 1160px)/2))}.band{padding-block:clamp(48px,6vw,88px)}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:0 24px;overflow-x:auto;white-space:nowrap}
-nav a{flex:none;padding:15px 0;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:750;margin-right:auto}
+nav{position:-webkit-sticky;position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:0 24px}
+nav a{padding:15px 0;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}nav a:hover{text-decoration:underline}nav>a{font-weight:750}#liens{display:flex;gap:0 24px}
+#menu{display:none;min-height:44px;padding:0 16px;font:inherit;font-size:16px;font-weight:650;color:var(--ink);background:none;border:2px solid var(--ink)}#menu:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 header{background:linear-gradient(var(--sky),var(--sky2))}
 .hi{padding-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
 .role{font-size:20px;font-weight:600;margin-top:10px}
@@ -115,12 +114,16 @@ pre{background:#062a31;color:#e8f3f3;padding:16px;margin:16px 0 0;overflow-x:aut
 .job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 40px;padding:26px 0;border-top:2px solid var(--ink)}
 .job>p{color:var(--soft)}.job>p b{color:var(--ink)}.job ul{padding-left:20px;margin-top:10px;list-style:disc;columns:2;column-gap:40px}.job li{break-inside:avoid;margin-bottom:8px}
 .sk{background:var(--box)}dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}dt{font-weight:750;font-size:19px;margin-bottom:8px}dd b{display:block;font-weight:650}dd{color:var(--soft)}dd b{color:var(--ink);margin-bottom:4px}
-.list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.list span{color:var(--soft);flex:none}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.list .c{color:inherit}.list span:not(.c){color:var(--soft);flex:none}
 .two h2{font-size:clamp(26px,3vw,32px);margin-bottom:20px}
 footer{background:var(--sea2);color:#fff}footer p{max-width:60ch}footer h2{margin-bottom:16px}
 footer .act a{border-color:#fff;color:#fff}footer .act a:first-child{background:#fff;color:#0b4b54}
-@media(max-width:760px){nav a:first-child{display:none}.hi,.two,.big,.oth,.job{grid-template-columns:minmax(0,1fr)}.big:nth-of-type(even) figure{order:0}.key ul,.sec,dl{grid-template-columns:repeat(2,minmax(0,1fr))}.job ul{columns:1}.demo h2{font-size:30px}}
+@media(max-width:760px){.hi,.two,.big,.oth,.job{grid-template-columns:minmax(0,1fr)}.big:nth-of-type(even) figure{order:0}.key ul,.sec,dl{grid-template-columns:repeat(2,minmax(0,1fr))}.job ul{columns:1}.demo h2{font-size:30px}}
 @media(max-width:480px){dl,.sec{grid-template-columns:minmax(0,1fr)}.key b{font-size:26px}}
+@media(max-width:940px){nav{min-height:58px}#menu{display:block}#liens{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--ink);padding:4px 16px 12px;max-height:calc(100vh - 58px);overflow-y:auto}#liens.ouvert{display:block}#liens a{display:block;padding:12px 0;border-top:1px solid var(--line)}#liens a:first-child{border:0}}
+@media(max-width:760px){.band{padding-block:40px}header svg{height:auto;margin:16px 0 -1px}.hi{gap:12px}.txt.two{gap:14px}.sec li{padding:16px 18px}.big>div,.big figure{padding:22px 18px}.key ul{padding-block:22px}.top{width:46px;height:46px;right:12px;bottom:14px}footer.band{padding-bottom:84px}}
+@media(max-width:480px){.act a{flex:1 1 100%;justify-content:center}form button{width:100%}h1{font-size:clamp(30px,9.4vw,40px)}}
+.nw{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 form label{display:block;font-weight:650;margin:14px 0 4px}form label:first-child{margin-top:0}
 form input,form textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:0;resize:vertical}
@@ -129,10 +132,10 @@ form :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hp{posit
 </style>
 </head>
 <body>
-<nav class="w" aria-label="Sections"><a href="#haut">Hermann MOUAFO FOPA</a><a href="#profil">Profil</a><a href="#realisations">Réalisations</a><a href="#demo">Démonstration</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+<nav class="w" aria-label="Sections"><a href="#haut">Hermann MOUAFO FOPA</a><button id="menu" type="button" aria-expanded="false" aria-controls="liens">Menu</button><div id="liens"><a href="#profil">Profil</a><a href="#realisations">Réalisations</a><a href="#demo">Démonstration</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#cv">CV</a><a href="#contact">Contact</a></div></nav>
 <header id="haut">
 <div class="hi w">
-<div><h1>Hermann MOUAFO FOPA</h1><p class="role">Analyste-programmeur et développeur .NET</p></div>
+<div><h1>Hermann MOUAFO FOPA</h1><p class="role">Analyste-programmeur et <span class="nw">développeur .NET</span></p></div>
 <div>Plus de 11 ans de développement logiciel, de l’analyse des besoins à la mise en production, dans les secteurs portuaire, bancaire, gouvernemental et des PME/PMI.
 <div class="act"><a href="mailto:hermann.fopa09@gmail.com">M’écrire</a><a href="#cv">Demander mon CV</a><a href="#realisations">Voir les réalisations</a></div></div>
 </div>
@@ -204,7 +207,7 @@ form :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hp{posit
 <div><dt>Architecture et méthodes</dt><dd><b>Clean Architecture, SOLID, Scrum</b> DDD, CQRS, TDD, injection de dépendances</dd></div>
 </dl></section>
 <section class="band w"><div class="two">
-<div><h2>Certifications</h2><ul class="list"><li>Azure Developer Associate (AZ-204)<span>2023</span></li><li>Azure Fundamentals (AZ-900)<span>2021</span></li><li>ITIL 4 Foundation (PeopleCert)<span>2026</span></li><li>Scrum Master Certification<span>2019</span></li></ul></div>
+<div><h2>Certifications</h2><ul class="list"><li><span class="c">Azure Developer Associate <span class="nw c">(AZ-204)</span></span><span>2023</span></li><li><span class="c">Azure Fundamentals <span class="nw c">(AZ-900)</span></span><span>2021</span></li><li>ITIL 4 Foundation (PeopleCert)<span>2026</span></li><li>Scrum Master Certification<span>2019</span></li></ul></div>
 <div><h2>Formation, équivalences du MIFI</h2><ul class="list"><li>Maîtrise, Sciences de l’informatique<span>2019</span></li><li>Baccalauréat, Sciences de l’informatique<span>2014</span></li><li>DEC, Techniques de l’informatique<span>2013</span></li></ul></div>
 </div></section>
 <section class="band sk w" id="cv"><div class="two">
@@ -243,6 +246,15 @@ $("fcv").addEventListener("submit",async e=>{
   }catch{etat.textContent="L’envoi a échoué. Écrivez-moi à hermann.fopa09@gmail.com."}
   b.disabled=false;
 });
+// Sur téléphone, l'illustration est recadrée sur le navire entier.
+const dessin=document.querySelector("header svg"),petit=matchMedia("(max-width:760px)");
+const cadrer=()=>dessin.setAttribute("viewBox",petit.matches?"335 84 680 376":"0 0 1200 460");
+petit.addEventListener?petit.addEventListener("change",cadrer):petit.addListener(cadrer);cadrer();
+const basculer=o=>{$("liens").classList.toggle("ouvert",o);$("menu").setAttribute("aria-expanded",o)};
+$("menu").addEventListener("click",()=>basculer(!$("liens").classList.contains("ouvert")));
+$("liens").addEventListener("click",()=>basculer(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")basculer(false)});
+document.addEventListener("click",e=>{if(!e.target.closest("nav"))basculer(false)});
 $("r").innerHTML=Array.from({length:10},(_,i)=>`<li>${i?409:201}</li>`).join("");
 }
 </script>

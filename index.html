@@ -122,15 +122,19 @@ footer .act a{border-color:#fff;color:#fff}footer .act a:first-child{background:
 @media(max-width:760px){nav a:first-child{display:none}.hi,.two,.big,.oth,.job{grid-template-columns:minmax(0,1fr)}.big:nth-of-type(even) figure{order:0}.key ul,.sec,dl{grid-template-columns:repeat(2,minmax(0,1fr))}.job ul{columns:1}.demo h2{font-size:30px}}
 @media(max-width:480px){dl,.sec{grid-template-columns:minmax(0,1fr)}.key b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+form label{display:block;font-weight:650;margin:14px 0 4px}form label:first-child{margin-top:0}
+form input,form textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:0;resize:vertical}
+form button{margin-top:18px;min-height:46px;padding:0 20px;font:inherit;font-weight:650;border:0;background:var(--ink);color:var(--bg);cursor:pointer}form button:disabled{opacity:.6;cursor:wait}
+form :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hp{position:absolute;left:-9999px}#cv-etat{margin-top:12px;font-weight:600}#cv-etat:empty{display:none}#cv .tech{margin-top:14px}@media(max-width:760px){#cv-etat{padding-right:64px}}
 </style>
 </head>
 <body>
-<nav class="w" aria-label="Sections"><a href="#haut">Hermann MOUAFO FOPA</a><a href="#profil">Profil</a><a href="#realisations">Réalisations</a><a href="#demo">Démonstration</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
+<nav class="w" aria-label="Sections"><a href="#haut">Hermann MOUAFO FOPA</a><a href="#profil">Profil</a><a href="#realisations">Réalisations</a><a href="#demo">Démonstration</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
 <header id="haut">
 <div class="hi w">
 <div><h1>Hermann MOUAFO FOPA</h1><p class="role">Analyste-programmeur et développeur .NET</p></div>
 <div>Plus de 11 ans de développement logiciel, de l’analyse des besoins à la mise en production, dans les secteurs portuaire, bancaire, gouvernemental et des PME/PMI.
-<div class="act"><a href="mailto:hermann.fopa09@gmail.com">M’écrire</a><a href="#realisations">Voir les réalisations</a></div></div>
+<div class="act"><a href="mailto:hermann.fopa09@gmail.com">M’écrire</a><a href="#cv">Demander mon CV</a><a href="#realisations">Voir les réalisations</a></div></div>
 </div>
 <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Porte-conteneurs à quai; les conteneurs portent les noms C#, ASP.NET Core, SQL Server, Angular, Azure DevOps, EF Core et xUnit">
 <circle cx="905" cy="150" r="46" fill="#fff" opacity=".75"/>
@@ -203,6 +207,16 @@ footer .act a{border-color:#fff;color:#fff}footer .act a:first-child{background:
 <div><h2>Certifications</h2><ul class="list"><li>Azure Developer Associate (AZ-204)<span>2023</span></li><li>Azure Fundamentals (AZ-900)<span>2021</span></li><li>ITIL 4 Foundation (PeopleCert)<span>2026</span></li><li>Scrum Master Certification<span>2019</span></li></ul></div>
 <div><h2>Formation, équivalences du MIFI</h2><ul class="list"><li>Maîtrise, Sciences de l’informatique<span>2019</span></li><li>Baccalauréat, Sciences de l’informatique<span>2014</span></li><li>DEC, Techniques de l’informatique<span>2013</span></li></ul></div>
 </div></section>
+<section class="band sk w" id="cv"><div class="two">
+<div><h2>Demander mon CV</h2><p>Dites-moi qui vous êtes : je reçois votre demande et, si je l’accepte, vous recevez mon CV par courriel.</p>
+<p class="tech">Vos renseignements servent uniquement à traiter cette demande. Ils passent par mon compte Google et ne sont transmis à personne d’autre. Pour les faire supprimer, écrivez-moi.</p></div>
+<form id="fcv"><label for="cv-nom">Nom</label><input id="cv-nom" name="nom" maxlength="80" autocomplete="name" required>
+<label for="cv-entreprise">Entreprise</label><input id="cv-entreprise" name="entreprise" maxlength="100" autocomplete="organization" required>
+<label for="cv-courriel">Courriel professionnel</label><input id="cv-courriel" name="courriel" type="email" maxlength="254" autocomplete="email" required>
+<label for="cv-message">Poste ou message (facultatif)</label><textarea id="cv-message" name="message" rows="3" maxlength="1000"></textarea>
+<div class="hp" aria-hidden="true"><label for="cv-site">Ne pas remplir</label><input id="cv-site" name="site" tabindex="-1" autocomplete="off"></div>
+<button>Envoyer la demande</button><p id="cv-etat" role="status"></p></form>
+</div></section>
 </main>
 <footer class="band w" id="contact"><h2>Contact</h2>
 <p>Je cherche un poste d’analyste-programmeur ou de développeur .NET au Québec. Français langue maternelle, anglais fonctionnel.</p>
@@ -214,6 +228,21 @@ footer .act a{border-color:#fff;color:#fff}footer .act a:first-child{background:
 const $=i=>document.getElementById(i);
 const boxes=[["C#",400,286,150,"#0f5c66"],["ASP.NET Core",556,286,170,"#17393f"],["SQL Server",732,286,142,"#0f5c66"],["Angular",400,234,150,"#a82a12"],["Azure DevOps",556,234,170,"#2b7a83"],["EF Core",732,234,142,"#17393f"],["xUnit",470,182,150,"#0f5c66"]];
 $("c").innerHTML=boxes.map(([t,x,y,w,f])=>`<rect x="${x}" y="${y}" width="${w}" height="50" fill="${f}"/><path d="M${x} ${y+43}h${w}v7h-${w}z" fill="#000" opacity=".22"/><path d="M${x} ${y}h${w}v4h-${w}z" fill="#fff" opacity=".35"/><text x="${x+w/2}" y="${y+32}" text-anchor="middle">${t}</text>`).join("");
+// Script Google qui reçoit les demandes de CV. Le CV n'est envoyé qu'après acceptation.
+const ADRESSE_CV="https://script.google.com/macros/s/AKfycbwY5YdC_K8qBJm35_VjJMrmCc0MN4Y12t39lQi4d8A4JgHmxFqJAs8Z5tvuR2zm-qCM/exec";
+const debut=Date.now();
+$("fcv").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,b=f.querySelector("button"),etat=$("cv-etat");
+  b.disabled=true;etat.textContent="Envoi en cours…";
+  try{
+    const rep=await fetch(ADRESSE_CV,{method:"POST",body:JSON.stringify({...Object.fromEntries(new FormData(f)),duree:Date.now()-debut})});
+    const j=await rep.json();
+    if(j.ok)f.reset();
+    etat.textContent=j.ok?"Merci ! Votre demande est envoyée. Si elle est acceptée, vous recevrez le CV par courriel.":j.erreur;
+  }catch{etat.textContent="L’envoi a échoué. Écrivez-moi à hermann.fopa09@gmail.com."}
+  b.disabled=false;
+});
 $("r").innerHTML=Array.from({length:10},(_,i)=>`<li>${i?409:201}</li>`).join("");
 }
 </script>

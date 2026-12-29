@@ -229,7 +229,7 @@ const $=i=>document.getElementById(i);
 const boxes=[["C#",400,286,150,"#0f5c66"],["ASP.NET Core",556,286,170,"#17393f"],["SQL Server",732,286,142,"#0f5c66"],["Angular",400,234,150,"#a82a12"],["Azure DevOps",556,234,170,"#2b7a83"],["EF Core",732,234,142,"#17393f"],["xUnit",470,182,150,"#0f5c66"]];
 $("c").innerHTML=boxes.map(([t,x,y,w,f])=>`<rect x="${x}" y="${y}" width="${w}" height="50" fill="${f}"/><path d="M${x} ${y+43}h${w}v7h-${w}z" fill="#000" opacity=".22"/><path d="M${x} ${y}h${w}v4h-${w}z" fill="#fff" opacity=".35"/><text x="${x+w/2}" y="${y+32}" text-anchor="middle">${t}</text>`).join("");
 // Script Google qui reçoit les demandes de CV. Le CV n'est envoyé qu'après acceptation.
-const ADRESSE_CV="https://script.google.com/macros/s/AKfycbwY5YdC_K8qBJm35_VjJMrmCc0MN4Y12t39lQi4d8A4JgHmxFqJAs8Z5tvuR2zm-qCM/exec";
+const ADRESSE_CV="https://script.google.com/macros/s/AKfycbxwqOrZsyu872fsFYc_3L-3Wvc6AkyDngn61XmPWiOtOiyoe0wgF-kFrJEOS15Gna27/exec";
 const debut=Date.now();
 $("fcv").addEventListener("submit",async e=>{
   e.preventDefault();
